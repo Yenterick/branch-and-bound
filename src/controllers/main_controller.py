@@ -193,41 +193,9 @@ class MainController:
 
             if not tree:
                 Utils.warning("No node was explored, so there is nothing to draw.")
-            elif n == 2:
-                plane_constraints = [
-                    (
-                        float(c["coefficients"][0]),
-                        float(c["coefficients"][1]),
-                        cls.SIGNS[c["sign"]],
-                        float(c["rhs"]),
-                    )
-                    for c in constraints
-                ]
-                Plotter.draw_tree(
-                    tree, variables, best_id, os.path.join(output_path, "tree.png")
-                )
-                Plotter.draw_feasible_region(
-                    plane_constraints,
-                    objective,
-                    variables,
-                    tree,
-                    best_x,
-                    best_z,
-                    os.path.join(output_path, "feasible_area.png"),
-                )
-                Plotter.draw_branch_regions(
-                    plane_constraints,
-                    variables,
-                    tree,
-                    best_id,
-                    os.path.join(output_path, "branches.png"),
-                )
             else:
                 Plotter.draw_tree(
                     tree, variables, best_id, os.path.join(output_path, "tree.png")
-                )
-                Utils.warning(
-                    f"The problem has {n} variables, the feasible area can only be drawn with 2."
                 )
         except Exception as e:
             Utils.error(f"There was an error generating the output! ({e})")

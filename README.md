@@ -103,8 +103,6 @@ The results will be generated on `./src/target` by default:
 
 - `solution.txt`: the optimal solution and every explored subproblem.
 - `tree.png`: the Branch and Bound tree.
-- `feasible_area.png`: the feasible area with the constraints, the integer points, the branch cuts and the optimum (only with 2 variables).
-- `branches.png`: the feasible area of every subproblem (only with 2 variables).
 
 ---
 
